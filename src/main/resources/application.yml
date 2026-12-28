@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: speaking-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:speaking}
+    username: ${DB_USER:speaking}
+    password: ${DB_PASSWORD:speaking}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by schema.sql (idempotent), not by Hibernate.
+      ddl-auto: none
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+speaking:
+  # The demo has no authentication yet: requests without a userId act as this user.
+  demo-user-id: 1
+  # Consistency % = active days in the last N days (including today) / N.
+  consistency-window-days: 7
